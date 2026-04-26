@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>Manage Your Events Seamlessly</h1>
+    <p>The premium platform for organizers and participants to connect, manage, and attend professional events.</p>
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'register' %}" class="btn btn-primary" style="margin-right: 1rem; padding: 0.75rem 2rem; font-size: 1.1rem;">Get Started Now</a>
+        <a href="{% url 'login' %}" class="btn" style="border: 2px solid var(--primary); color: var(--primary); padding: 0.65rem 2rem; font-size: 1.1rem;">Login</a>
+    </div>
+</div>
+
+<div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem;">
+    <div class="card" style="text-align: center;">
+        <h2 style="margin-bottom: 1rem; color: var(--primary);">For Organizers</h2>
+        <p>Create and manage seminars, workshops, and meetings. Track participants and manage your professional events all in one place.</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h2 style="margin-bottom: 1rem; color: var(--secondary);">For Participants</h2>
+        <p>Discover exciting events, register with a single click, and manage your upcoming schedule from your personalized dashboard.</p>
+    </div>
+</div>
+{% endblock %}

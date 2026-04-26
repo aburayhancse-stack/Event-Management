@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 4rem auto; text-align: center;">
+    <div class="card" style="border-top: 4px solid var(--danger);">
+        <h2 style="margin-bottom: 1rem; color: var(--danger);">Confirm Deletion</h2>
+        <p style="margin-bottom: 2rem; font-size: 1.1rem;">Are you sure you want to delete the event <strong>"{{ event.title }}"</strong>? This action cannot be undone and all registrations will be lost.</p>
+        
+        <form method="post" style="display: flex; gap: 1rem; justify-content: center;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" style="padding: 0.75rem 2rem;">Yes, Delete Event</button>
+            <a href="{% url 'home' %}" class="btn" style="border: 1px solid var(--border-color); padding: 0.75rem 2rem;">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

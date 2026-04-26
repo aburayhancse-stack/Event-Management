@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Participants for "{{ event.title }}"</h2>
+    <a href="{% url 'home' %}" class="btn" style="border: 1px solid var(--border-color);">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <div style="margin-bottom: 2rem;">
+        <p><strong>Date & Time:</strong> {{ event.date }} at {{ event.time }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p><strong>Total Registered:</strong> {{ registrations.count }}</p>
+    </div>
+
+    {% if registrations %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Participant Name</th>
+                    <th>Registration Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reg in registrations %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ reg.participant.username }}</td>
+                        <td>{{ reg.timestamp|date:"M d, Y H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">No participants have registered for this event yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
